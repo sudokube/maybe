@@ -1,0 +1,5 @@
+cilium_repo_name: "cilium"
+cilium_repo_url: "https://helm.cilium.io/"
+cilium_chart_version: "1.18.0"
+cilium_release_name: "cilium"
+cilium_release_namespace: "kube-system"

@@ -1,0 +1,16 @@
+---
+- name: Add Cilium Helm repository
+  kubernetes.core.helm_repository:
+    repo_name: "{{ cilium_repo_name }}"
+    repo_url: "{{ cilium_repo_url }}"
+
+- name: Install Cilium via Helm
+  kubernetes.core.helm:
+    atomic: true
+    chart_ref: "{{ cilium_repo_name }}/{{ cilium_release_name }}"
+    chart_version: "{{ cilium_chart_version }}"
+    create_namespace: true
+    release_name: "{{ cilium_release_name }}"
+    release_namespace: "{{ cilium_release_namespace }}"
+    update_repo_cache: true
+    wait: true

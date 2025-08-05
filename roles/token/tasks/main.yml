@@ -1,0 +1,28 @@
+---
+- name: Initialize Kubernetes Control Plane and generate join command
+  when: inventory_hostname == groups['control_plane'][0]
+  block:
+    - name: Initialize Kubernetes Control Plane with containerd
+      ansible.builtin.command:
+        cmd: "{{ token_kubeadm_init }}"
+        creates: /etc/kubernetes/admin.conf
+
+    - name: Generate kubeadm join command
+      ansible.builtin.command: kubeadm token create --print-join-command
+      register: token
+      changed_when: false
+
+    - name: Set join command fact on control_plane leader
+      ansible.builtin.set_fact:
+        token: "{{ token.stdout }}"
+      when: token is defined
+
+- name: Propagate join token to all hosts
+  when: inventory_hostname != groups['control_plane'][0]
+  ansible.builtin.set_fact:
+    token: "{{ hostvars[groups['control_plane'][0]].token }}"
+
+- name: Join Kubernetes cluster
+  when: token is defined and inventory_hostname in groups['worker_nodes']
+  ansible.builtin.command: "{{ token }} --cri-socket unix:///var/run/containerd/containerd.sock"
+  changed_when: false

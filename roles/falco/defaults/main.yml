@@ -1,0 +1,5 @@
+falco_repo_name: "falcosecurity"
+falco_repo_url: "https://falcosecurity.github.io/charts"
+falco_chart_version: "6.2.1"
+falco_release_name: "falco"
+falco_release_namespace: "falco"

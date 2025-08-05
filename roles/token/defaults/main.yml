@@ -1,0 +1,2 @@
+---
+token_kubeadm_init: kubeadm init --cri-socket unix:///var/run/containerd/containerd.sock

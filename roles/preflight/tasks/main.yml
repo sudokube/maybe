@@ -1,0 +1,15 @@
+---
+- name: Enable IPv4 packet forwarding
+  ansible.builtin.lineinfile:
+    create: true
+    group: root
+    line: "net.ipv4.ip_forward = {{ preflight_ip_forward_value }}"
+    mode: '0644'
+    owner: root
+    path: "{{ preflight_configuration_file }}"
+
+- name: Ensure net.ipv4.ip_forward is set
+  ansible.posix.sysctl:
+    name: net.ipv4.ip_forward
+    sysctl_file: "{{ preflight_configuration_file }}"
+    value: "{{ prefligh_ip_forward_value }}"

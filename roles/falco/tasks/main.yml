@@ -1,0 +1,19 @@
+---
+- name: Add Falco Helm repository
+  kubernetes.core.helm_repository:
+    repo_name: "{{ falco_repo_name }}"
+    repo_url: "{{ falco_repo_url }}"
+
+- name: Install Falco via Helm
+  kubernetes.core.helm:
+    atomic: true
+    chart_ref: "{{ falco_repo_name }}/{{ falco_release_name }}"
+    chart_version: "{{ falco_chart_version }}"
+    create_namespace: true
+    release_name: "{{ falco_release_name }}"
+    release_namespace: "{{ falco_release_namespace }}"
+    set_values:
+      value: tty=true
+      value_type: string
+    update_repo_cache: true
+    wait: true

@@ -1,0 +1,24 @@
+---
+- name: Kubernetes Preflight Setup
+  hosts: all
+  become: true
+  roles:
+    - {role: preflight}
+
+- name: Kubernetes Control Plane Setup
+  hosts: control_plane
+  become: true
+  roles:
+    - {role: containerd}
+    - {role: kubeadm}
+    - {role: token}
+    - {role: helm}
+    - {role: falco}
+    - {role: cilium}
+
+- name: Kubernetes Woker Nodes Setup
+  hosts: worker_nodes
+  become: true
+  roles:
+    - {role: containerd}
+    - {role: kubeadm}
